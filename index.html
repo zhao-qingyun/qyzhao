@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Qingyun ZHAO">
+    <title>Qingyun ZHAO</title>
+    <style>
+
+        :root {
+            --sketch-black: #1a1a1a;
+            --bg-color: #ffffff;
+            --font-main: calibri, normal, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--sketch-black);
+            font-family: var(--font-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .container {
+            display: flex; flex-direction:row;
+            width: 100%;
+            max-width: 1200px;
+            gap: 10%;
+            align-items: flex-start;
+        }
+        .sketch-box {
+            position: relative;
+            width: 100%;
+        }
+        .sketch-box::before {
+            content:"";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1.5px solid var(--sketch-black);
+            background: white;
+            filter: url(#wavy-border);
+            z-index: 1;
+        }
+        .sketch-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+        /* --- Left Column: The "Hi there" Box --- */
+        .left-col {
+            flex: 1.6; 
+        }
+
+        .intro-box h1 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+        }
+
+        .intro-box p {
+            font-size: 1rem;
+            line-height: 1.5;
+            font-style: normal;
+            color: #333;
+        }
+        ul {
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+            list-style-type:circle;
+        }
+        /* --- Right Column: The Buttons --- */
+        .right-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem; 
+            padding-top: 1rem; 
+        }
+        .nav-btn {
+            display: block;
+            border: 1px solid var(--sketch-black);
+            text-decoration: none;
+            color: var(--sketch-black);
+            font-size:1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .nav-btn .sketch-content{
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-btn:hover {
+            background-color: #f9f9f9;
+            transform: scale(1.02) rotate(-0.5deg);
+            box-shadow: 3px 3px 0px var(--sketch-black);
+        }
+        .nav-btn:hover::before {
+            box-shadow: 4px 4px 0px var(--sketch-black);
+            background-color: #f9f9f9;
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            body {
+                height: auto;
+                padding: 1rem;
+                display: block;
+            }
+
+            .container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .left-col, .right-col {
+                width: 100%;
+            }
+
+            .intro-box h1 {
+                font-size: 1.5rem;
+            }
+            
+            .intro-box p {
+                font-size: 1rem;
+                padding:0;
+            }
+
+            .nav-btn {
+                font-size: 1rem;
+            }
+            .nav-btn .sketch-content {
+                padding: 0.7rem;
+            }
+
+            .right-col {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute;">
+        <filter id="wavy-border">
+            <!-- 1. Create the noise -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+            <!-- 2. Displace the straight border using the noise -->
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <div class="container">
+        <!-- Left Section -->
+        <div class="left-col">
+            <div class="intro-box">
+                <br/>
+                <hr/>
+                <br/>
+                <br/>
+                <h1>Hi there,</h1>
+                <p>
+                This is Qingyun Zhao, scholar of international studies specialising in modern China (BA Hons UNNC, MSt Oxon, currently PhD candidate at HKU). Welcome to my personal website where I share research, tips and resources related to immigration history, my main area of expertise, <i>plus</i> translations of sources on miscellaneous topics in modern Chinese history. Here you can find, beside the cute photo of a koala:</p>
+                <ul>
+                    <li>Journal articles and conference papers that I wrote,</li>
+                    <li>Research guide for Chinese immigration history that I compiled,</li>
+                    <li>Naturalisation data from the Nationalist era (1928–1949) that I collected and organised, and</li>
+                    <li>Historical texts that I translated out of pure interest, mostly on Sino-Albanian relations...<i>for now.</i></li>
+                </ul>
+                <br/>
+                <p style="color:red">[This website is currently under maintenance. Thank you for visiting again later.]</p>
+                <br/>
+                <hr/>
+            </div>
+        </div>
+
+        <!-- Right Section (Navigation) -->
+        <div class="right-col">
+            <img src="koala.jpg" width="215" height="287" style="display:block; margin:0 auto;">
+            <a href="original Research.html" class="nav-btn sketch-box">
+               <div class="sketch-content">
+                    Original Research
+                </div>
+            </a>
+            
+            <a href="Collection of Data.html" class="nav-btn sketch-box">
+                <div class="sketch-content">
+                    Collection of Data
+                </div>
+            </a>
+            
+            <a href="Miscellaneous Translations.html" class="nav-btn sketch-box">
+                <div class="sketch-content">
+                    Miscellaneous Translations
+                </div>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
