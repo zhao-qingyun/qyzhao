@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miscellaneous Translations</title>
+    <style>
+        :root {
+            --sketch-black: #1a1a1a;
+            --bg-color: #ffffff;
+            --font-main: calibri, normal, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--sketch-black);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 4rem 2rem;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            max-width: 1100px;
+            gap: 4rem; 
+            align-items: flex-start;
+        }
+        .sketch-box {
+            position: relative;
+            width: 100%;
+        }
+        .sketch-box::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1.5px solid var(--sketch-black);
+            background: white;
+            filter: url(#wavy-border);
+            z-index: 1;
+        }
+        .sketch-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        /* --- Left Column --- */
+        .left-col {
+            flex: 0 0 250px; /* Fixed width for the sidebar */
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .title-box .sketch-box {
+            border: 1px solid var(--sketch-black);
+            padding: 1rem 1.5rem;
+            background: white;
+            white-space: nowrap; /* Prevent title from wrapping */
+        }
+        .title-box .sketch-content {
+            text-align: center;
+            font-size: 1.5rem;
+        }
+
+        .left-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            font-style: italic;
+            padding-left: 0.5rem;
+        }
+
+        /* --- Right Column --- */
+        .right-col {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem; /* Space between sections */
+            padding-top: 1rem;
+        }
+
+        .section h2 {
+            font-size: 1.4rem;
+            font-weight: 400;
+            text-decoration: underline;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 6px;
+            margin-bottom: 1.5rem;
+        }
+
+        .list-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .list-item {
+            display: flex;
+            flex-direction: column;
+            font-size: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .list-item.circled {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .list-item.circled::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.35em;
+            width: 1rem;
+            height: 1rem;
+            border: 1.5px solid var(--sketch-black);
+            border-radius: 50%;
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .left-col {
+                flex: 1;
+                width: 100%;
+            }
+            
+            .title-box {
+                width: 100%;
+                max-width: 400px;
+            }
+
+            .right-col {
+                width: 100%;
+                padding-top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <svg width="0" height="0" style="position: absolute;">
+        <filter id="wavy-border">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <div class="container">
+        
+        <!-- Left Sidebar -->
+        <div class="left-col">
+            <div class="title-box sketch-box">
+                <div class="sketch-content">
+                Miscellaneous<br>Translations
+                </div>
+            </div>
+            <div class="left-text">
+                <img src="koala.jpg" width="161" height="216" style="display:block; margin:0 auto;">
+                <br/>
+                Never before have I envisioned myself translating anything more than a few quotes, but hey, no one is a prophet, so here we are. On the right hand side you can find sources for modern Chinese history that I found interesting and translated so that they could inspire a broader audience.
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="right-col">
+            
+            <!-- First Section -->
+            <div class="section">
+                <h2>Immigration to China</h2>
+                <div class="list-container">
+                    <div class="list-item circled">
+                        <span>Chinese Press on the Naturalisation of Han Sili 韩思理, Former US Citizen: Selected Reports (1937) </span>
+                        <span style="color:red;font-size:0.9rem;">[Currently Unavailable: Pending Formatting]</span>
+                    </div>
+                     <div class="list-item circled">
+                        <span>Chinese Press on the Naturalisation of Gui Kemei 桂克美, Former US Citizen: Selected Reports (1937) </span>
+                        <span style="color:red;font-size:0.9rem;">[Currently Unavailable: Pending Formatting]</span>
+                    </div>
+                </div>
+            <!-- Second Section -->
+            <div class="section">
+                <h2>Sino-Albanian Relations</h2>
+                <div class="list-container">
+                    <div class="list-item circled">
+                        <span>"An Albanian Friend: In Memory of Amcoi Plocshti" 一个阿尔巴尼亚朋友：纪念A·普洛底 (1939) by Qian Jinxi 钱今昔</span>
+                        <span style="color:red;font-size:0.9rem;">[Currently Unavailable: Pending Formatting]</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Third Section -->
+            <div class="section">
+                <h2>Republican Shenzhen</h2>
+                <div class="list-container">
+                    <div class="list-item circled">
+                        <span>"Monte-Carlo of the East" 东方“蒙脱卡罗” (1934) by Jingguan 静观</span>
+                        <span style="color:red;font-size:0.9rem;">[Currently Unavailable: Pending Formatting]</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
